@@ -1,15 +1,20 @@
 # 许可与分发说明
 
-本仓库适用 BSD 3-Clause（见 `LICENSE`）。但仓库内含若干**以补丁或独立模块形式**接入第三方求解器的代码，这些部分本身不是第三方软件的再分发，适用性说明如下。
+本项目的原创代码适用 BSD 3-Clause（见 `LICENSE`）。仓库提供策略实现、接入补丁与基准测试组件，但不打包分发完整的第三方宿主求解器；源自或沿用自上游开源项目的组件保留其各自原有许可，来源与适用范围说明如下。
 
-## 本仓库不包含第三方代码
+## 组件来源与许可范围
 
-`code/` 下的 `aspect_pbr`、`moose_pbr`、`lamem_pbr`、`elmer_opm` 各目录只包含：
+- **本项目原创策略与接入代码（BSD 3-Clause）**：
+  - `code/aspect_pbr/`、`code/moose_pbr/`、`code/lamem_pbr/`、`code/elmer_opm/`（以及 `reproduce/contrib/` 中对应的策略头文件、Fortran 模块与接入补丁）为本项目独立编写的策略实现与接口补丁，不含对应宿主求解器的原始源码。
+  - `proof/` 下的 Lean 4 形式化证明源码与 `code/figs/`、`code/wallclock_analysis/` 等分析绘图脚本为本项目原创代码。
+- **含 OpenFOAM 上游派生片段的插件与微基准组件（适用 OpenFOAM 的 GPL-3.0-or-later 许可）**：
+  - `code/pbrDICFrozen/`、`code/pbrGAMG/`、`code/pbrPETSc/`、`code/pbrSolverTimer/` 以及 `reproduce/contrib/openfoam-petsc/` 中的对应组件构建于 OpenFOAM 接口之上，并包含沿用自 OpenFOAM 上游源码的片段（包括 `DICPreconditioner.C` 的 DIC 构建/应用例程、`lduMatrix::Amul` 内部循环与 `PCG` 求解计时封装），其使用与再分发遵循 OpenFOAM 上游许可条款。
+- **上游算例输入文件**：
+  - `reproduce/cases/` 中基于各宿主官方案例修改的算例输入文件保留各自上游项目的许可条款。
 
-- 本项目新增的策略实现（头文件、Fortran 模块、patch 片段）
-- 应用方法与验证说明
+## 宿主求解器获取与许可
 
-**不含** ASPECT、MOOSE、LaMEM、Elmer、OpenFOAM 的任何原始源码。使用前需自行获取这些软件并遵守其各自许可：
+使用前需依各宿主软件自有许可协议另行获取对应求解器：
 
 | 软件 | 许可 |
 |---|---|
@@ -17,12 +22,10 @@
 | MOOSE | LGPL-2.1 |
 | LaMEM | 见其仓库 |
 | Elmer | GPL-2.0 |
-| OpenFOAM | GPL-3.0 |
+| OpenFOAM | GPL-3.0-or-later |
 | PETSc | BSD-2-Clause |
 
-## 补丁的分发方式
-
-补丁与宿主软件分离分发，因此 BSD-3 与本仓库不构成对 GPL 类宿主的许可冲突：本仓库发布的是独立创作的修改片段，不是宿主的衍生作品整体。用户在将其应用于 GPL 软件后，所产生的组合物适用该软件的许可。
+用户在将本仓库中的模块、插件或补丁编译链接至特定宿主软件后，生成的组合产物须遵守相应宿主软件及其上游组件的许可条款。
 
 ## 数据与引用
 

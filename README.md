@@ -84,8 +84,10 @@ tolerances to match the recorded numbers.
 
 ## Licence
 
-BSD 3-Clause; see `LICENSE`. Third-party hosts are **not** redistributed. `LICENSE-NOTES.md`
-explains how the separable modules relate to the GPL-family host licences.
+The project's original code is licensed under BSD 3-Clause (see `LICENSE`); components
+derived from upstream projects retain their respective licenses. Third-party host
+solvers are not bundled and must be obtained separately under their own licences; see
+`LICENSE-NOTES.md` for component provenance and licensing details.
 
 ## Citing
 
