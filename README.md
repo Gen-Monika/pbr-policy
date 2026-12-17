@@ -61,6 +61,17 @@ bash reproduce/scripts/verify_environment.sh
 bash reproduce/scripts/build_openfoam.sh --help
 ```
 
+To reproduce the equal-information cost-aware baseline tables (Table 7 and Supplementary
+Tables S27--S29, including `React-Cyc`, `Ski-Past`, `Ski-Pred`, `EOQ-OLS`, `EOQ-Cycle`,
+`Argmin-20`, estimator ablations, and warm-up sensitivity) directly from the archived
+phase tables in `data/phase/`, or to regenerate the vector manuscript figures:
+
+```bash
+python3 code/pbrPETSc/reproduce_costaware_and_ablations.py
+python3 code/figs/en_v2/make_fig01_architecture.py
+python3 code/figs/en_v2/make_all_vector_figs.py
+```
+
 `reproduce/README.md` is the authoritative step-by-step guide: configuration precedence,
 per-host environment keys, the five build/run paths, and the meaning of the reference
 values in `reproduce/expected/`. That guide is currently written in Chinese; an English
